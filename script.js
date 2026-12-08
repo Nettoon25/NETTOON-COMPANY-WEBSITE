@@ -358,3 +358,69 @@ if (ticker) {
         "Countries represented around the world"
     );
 }
+
+
+
+/* =========================================
+   PRINCIPLES CAROUSEL NAVIGATION
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.getElementById("principlesTrack");
+
+    const previousButton = document.querySelector(".principles-prev");
+
+    const nextButton = document.querySelector(".principles-next");
+
+    if (!track || !previousButton || !nextButton) return;
+
+
+    function updatePrinciplesButtons() {
+
+        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        previousButton.disabled = track.scrollLeft <= 2;
+
+        nextButton.disabled = track.scrollLeft >= maxScroll - 2;
+
+    }
+
+
+    function scrollPrinciples(direction) {
+
+        const card = track.querySelector(".principle");
+
+        if (!card) return;
+
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+
+        const scrollAmount = card.offsetWidth + gap;
+
+        track.scrollBy({
+            left: direction * scrollAmount,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    previousButton.addEventListener("click", () => {
+        scrollPrinciples(-1);
+    });
+
+
+    nextButton.addEventListener("click", () => {
+        scrollPrinciples(1);
+    });
+
+
+    track.addEventListener("scroll", updatePrinciplesButtons, {
+        passive: true
+    });
+
+    window.addEventListener("resize", updatePrinciplesButtons);
+
+    updatePrinciplesButtons();
+
+});

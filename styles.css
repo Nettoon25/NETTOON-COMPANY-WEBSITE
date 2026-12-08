@@ -5201,3 +5201,360 @@ html[data-theme="dark"] .software-page .sw-step h3,
 html[data-theme="dark"] .software-page .sw-related a span {
     color: #FFD400;
 }
+
+.platform-card .card-photo {
+    width: 100%;
+    height: 170px;
+    margin: 0;
+
+}
+
+.platform-card .card-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+   
+}
+.roots-art {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.roots-mockup {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* Larger devices: laptops and desktops */
+@media (min-width: 1024px) {
+    .roots-mockup {
+        transform: translateY(6rem);
+    }
+}
+
+/* Remove visible container border in dark mode */
+[data-theme="dark"] .roots-art,
+.dark-mode .roots-art,
+.dark .roots-art {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+/* Match the closing principle text to the introductory text */
+.creator-value-content .creator-value-principle {
+    color: var(--muted-dark);
+}
+
+/* Vertical spacing between creator value list items */
+.creator-value-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 25px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.creator-value-list li {
+    padding-left: 5px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   CREATOR PAGE — REMOVE EXCESSIVE SECTION GAPS
+   ========================================= */
+
+/* Creator Value Proposition */
+.subpage-hero.creator-value-hero {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+
+/* NETTOON Ecosystem section */
+section.section.section-paper:has(.creator-layout) {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+
+/* Platform cards */
+.platform-grid {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+
+/* Remove default spacing between the three sections */
+.creator-value-hero + .section-paper,
+.section-paper + .platform-grid {
+    margin-top: 0 !important;
+}
+
+/* Prevent child containers from introducing top spacing */
+.creator-value-hero > .container,
+.section-paper > .container,
+.platform-grid {
+    margin-top: 0 !important;
+}
+
+
+/* =========================================
+   PRINCIPLES — HORIZONTAL CARD CAROUSEL
+   ========================================= */
+
+.principles-section {
+    overflow: hidden;
+}
+
+/* Carousel wrapper */
+.principles-carousel {
+    position: relative;
+    width: 100%;
+    margin-top: 35px;
+}
+
+/* Navigation arrows */
+.principles-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.principles-arrow {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--line-light);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--ink);
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background-color .2s ease,
+                color .2s ease,
+                border-color .2s ease;
+}
+
+.principles-arrow:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+
+.principles-arrow:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* Horizontal scrolling track */
+.principles-section .principles-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 40px) / 3);
+    grid-template-columns: unset;
+
+    gap: 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    border: none !important;
+
+    padding: 0 0 12px;
+    margin: 0;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.principles-section .principles-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual cards */
+.principles-section .principle {
+    min-width: 0;
+    min-height: 390px;
+
+    padding: 28px 25px;
+
+    margin: 0 !important;
+
+    background: var(--paper);
+    border: 1px solid var(--line-light) !important;
+
+    border-radius: 0px;
+
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card numbering */
+.principles-section .principle-index {
+    display: block;
+    margin-bottom: 24px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+
+    color: var(--brand-red);
+}
+
+/* Card headings */
+.principles-section .principle h3 {
+    font-size: 22px;
+    line-height: 1.35;
+
+    margin: 0 0 18px;
+}
+
+/* Card descriptions */
+.principles-section .principle p {
+    font-size: 14px;
+    line-height: 1.85;
+
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .principles-section .principles-grid {
+        grid-auto-columns: calc((100% - 20px) / 2);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .principles-carousel {
+        margin-top: 25px;
+    }
+
+    .principles-carousel-controls {
+        margin-bottom: 16px;
+    }
+
+    .principles-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .principles-section .principles-grid {
+        grid-auto-columns: 88%;
+        gap: 14px;
+    }
+
+    .principles-section .principle {
+        min-height: 0;
+        padding: 25px 22px;
+    }
+
+    .principles-section .principle h3 {
+        font-size: 21px;
+    }
+
+}
+
+/* =========================================
+   PRINCIPLES SECTION — REMOVE TOP DIVIDER
+   LIGHT MODE AND DARK MODE
+   ========================================= */
+
+.section.section-light .principles-grid {
+    border-top: none !important;
+}
+
+/* Dark mode override */
+html[data-theme="dark"] .section.section-light .principles-grid {
+    border-top: none !important;
+}
+
+html[data-theme="dark"] .principles-section .principles-arrow {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: transparent;
+}
+
+html[data-theme="dark"] .principles-section .principles-arrow:hover {
+    color: #000000;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+html[data-theme="dark"] .principles-section .principles-arrow:disabled {
+    color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+}
+
+/* Core Values list */
+.subpage-hero .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    border: none;
+}
+
+.subpage-hero .check-list li {
+    border: none !important;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+}
+
+/* Ecosystem list */
+.creator-copy .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border: none;
+}
+
+.creator-copy .check-list li {
+    border: none !important;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+}
+
+/* Roadmap list */
+.roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.roadmap-list article {
+    border-top: none !important;
+    border-bottom: none !important;
+    margin: 0;
+}
+
+/* Remove the horizontal line above the roadmap list */
+.roadmap-section .roadmap-list {
+    border-top: none !important;
+}
