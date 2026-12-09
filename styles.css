@@ -5559,3 +5559,56 @@ html[data-theme="dark"] .principles-section .principles-arrow:disabled {
     border-top: none !important;
 }
 
+/* =========================================
+   NETTOON — PLATFORM SECTION FULL WIDTH
+========================================= */
+
+main.subpage-main > .platform-section {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+main.subpage-main > .platform-section > .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 30px;
+    padding-right: 30px;
+    box-sizing: border-box;
+}
+
+main.subpage-main > .platform-section .platform-grid {
+    display: grid;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+main.subpage-main > .platform-section .platform-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    main.subpage-main > .platform-section > .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main.subpage-main > .platform-section .platform-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card numbering — red in light mode */
+html[data-theme="light"] .platform-section .card-number {
+    color: black !important;
+}
