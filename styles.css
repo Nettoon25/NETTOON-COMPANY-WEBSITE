@@ -5612,3 +5612,8 @@ main.subpage-main > .platform-section .platform-card {
 html[data-theme="light"] .platform-section .card-number {
     color: black !important;
 }
+
+/* Invert ticker images in dark mode */
+[data-theme="dark"] .ticker img {
+    filter: invert(1);
+}

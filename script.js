@@ -261,15 +261,18 @@ const countries = [
     ["Yemen", "ye"],
     ["Zambia", "zm"],
     ["Zimbabwe", "zw"]
-];
-
-// ========================================
+];// ========================================
 // COUNTRY TICKER — FLAGS, SUN, MOON & STAR
 // ========================================
 
 const ticker = document.getElementById("countryTicker");
 
-if (ticker) {
+if (ticker && Array.isArray(countries)) {
+
+    // Image paths.
+    const SUN_IMAGE = "Sun.webp";
+    const MOON_IMAGE = "Moon.png";
+    const STAR_IMAGE = "Kevin's Star.png";
 
     // Preserve countries and remove duplicate entries.
     const uniqueCountries = [
@@ -281,7 +284,7 @@ if (ticker) {
         ).values()
     ];
 
-    // Create a celestial symbol.
+    // Create a celestial image separator.
     function createSymbol(imagePath) {
         const separator = document.createElement("span");
         separator.className = "ticker-star";
@@ -295,24 +298,29 @@ if (ticker) {
         image.loading = "lazy";
         image.decoding = "async";
 
+        image.onerror = () => {
+            console.error("Ticker image failed to load:", imagePath);
+        };
+
         separator.appendChild(image);
 
         return separator;
     }
 
-    // Build the complete sequence.
+    // Build the complete country sequence.
     function createCountrySequence() {
         const fragment = document.createDocumentFragment();
 
         // Initial sun.
-        fragment.appendChild(createSymbol("Sun.png"));
+        fragment.appendChild(createSymbol(SUN_IMAGE));
 
         uniqueCountries.forEach(([name, code], index) => {
 
-            // Country.
+            // Country container.
             const item = document.createElement("span");
             item.className = "country";
 
+            // Country flag.
             const flag = document.createElement("img");
             flag.src = `https://flagcdn.com/w80/${code}.png`;
             flag.alt = "";
@@ -321,6 +329,7 @@ if (ticker) {
             flag.loading = "lazy";
             flag.decoding = "async";
 
+            // Country name.
             item.append(
                 flag,
                 document.createTextNode(` ${name}`)
@@ -328,26 +337,26 @@ if (ticker) {
 
             fragment.appendChild(item);
 
-            // Alternate moon, original star and sun.
+            // Alternate Moon, Star and Sun.
             const nextSymbol = index % 3;
 
             if (nextSymbol === 0) {
-                fragment.appendChild(createSymbol("Moon.png"));
+                fragment.appendChild(createSymbol(MOON_IMAGE));
             } else if (nextSymbol === 1) {
-                fragment.appendChild(createSymbol("Kevin's Star.png"));
+                fragment.appendChild(createSymbol(STAR_IMAGE));
             } else {
-                fragment.appendChild(createSymbol("sun.png"));
+                fragment.appendChild(createSymbol(SUN_IMAGE));
             }
         });
 
         return fragment;
     }
 
-    // Create scrolling track.
+    // Create the scrolling track.
     const track = document.createElement("div");
     track.className = "ticker-track";
 
-    // Duplicate sequence for continuous movement.
+    // Duplicate the sequence for continuous scrolling.
     track.appendChild(createCountrySequence());
     track.appendChild(createCountrySequence());
 
@@ -358,8 +367,6 @@ if (ticker) {
         "Countries represented around the world"
     );
 }
-
-
 
 /* =========================================
    PRINCIPLES CAROUSEL NAVIGATION
