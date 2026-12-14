@@ -5629,13 +5629,21 @@ html[data-theme="light"] .platform-section .card-number {
 }
 
 
-/* =========================================
-   VISION PAGE — MOBILE CTA SPACING
-========================================= */
+/* =====================================================
+   NETTOON WEBSITE — PAGE-SPECIFIC SPACING
+   Vision | Platform | Creators
+===================================================== */
 
-@media (max-width: 768px) {
-    .cta-section {
-        margin-top: 6rem;
+
+/* =====================================================
+   1. VISION PAGE
+===================================================== */
+
+/* Mobile: increase spacing between Mission and CTA */
+@media screen and (max-width: 768px) {
+    body.vision-page .subpage-main > .section.section-light
+    + .section.section-paper.cta-section#connect {
+        margin-top: 8rem !important;
         margin-bottom: 0;
         padding-top: 3rem;
         padding-bottom: 2rem;
@@ -5643,126 +5651,155 @@ html[data-theme="light"] .platform-section .card-number {
 }
 
 
-/* NETTOON — Reduce spacing between Platform Blueprint and Key Features */
+/* =====================================================
+   2. PLATFORM PAGE
+===================================================== */
 
-.subpage-main > .editorial-photo-section {
+/* Desktop and general spacing */
+body.platform-page .subpage-main > .editorial-photo-section {
     padding-bottom: 32px;
 }
 
-/* Remove excess padding from the section wrapping Key Features */
-.subpage-main > .section.section-ink {
+/* Remove excess padding around Key Features */
+body.platform-page .subpage-main > .section.section-ink {
     padding-top: 0;
     padding-bottom: 0;
 }
 
-/* Keep a consistent gap before the Key Features heading */
-.subpage-main .section-ink .subpage-hero {
+/* Control spacing before Key Features heading */
+body.platform-page .subpage-main .section-ink .subpage-hero {
     padding-top: 36px;
     padding-bottom: 36px;
 }
 
 /* Mobile spacing */
 @media (max-width: 760px) {
-    .subpage-main > .editorial-photo-section {
+
+    body.platform-page .subpage-main > .editorial-photo-section {
         padding-bottom: 24px;
     }
 
-    .subpage-main > .section.section-ink {
+    body.platform-page .subpage-main > .section.section-ink {
         padding-top: 0;
         padding-bottom: 0;
     }
 
-    .subpage-main .section-ink .subpage-hero {
+    body.platform-page .subpage-main .section-ink .subpage-hero {
         padding-top: 28px;
         padding-bottom: 28px;
     }
 }
-/* NETTOON — Creators page spacing refinement */
+
+
+/* =====================================================
+   3. CREATORS PAGE
+===================================================== */
 
 /* DESKTOP */
 @media (min-width: 761px) {
 
-    /* 1. Editorial Photo section */
-    .subpage-main > .editorial-photo-section {
+    /* Editorial Photo section */
+    body.creators-page .subpage-main > .editorial-photo-section {
         padding-top: 64px;
         padding-bottom: 64px;
     }
 
-    /* 2. Creator Value Proposition section */
-    .subpage-main > .creator-value-hero {
+    /* Creator Value Proposition */
+    body.creators-page .subpage-main > .creator-value-hero {
         margin-top: 0;
         margin-bottom: 0;
         padding-top: 64px;
         padding-bottom: 64px;
     }
 
-    /* 3. Ecosystem / Paper section */
-    .subpage-main > .section.section-paper {
+    /* Ecosystem / Paper section */
+    body.creators-page .subpage-main > .section.section-paper {
         margin-top: 0 !important;
         padding-top: 64px !important;
         padding-bottom: 64px;
     }
 
     /* Keep Ecosystem content aligned at the top */
-    .subpage-main > .section.section-paper .creator-layout {
+    body.creators-page .subpage-main > .section.section-paper .creator-layout {
         margin-top: 0 !important;
         padding-top: 0 !important;
     }
 
-    .subpage-main > .section.section-paper .creator-visual,
-    .subpage-main > .section.section-paper .creator-copy {
+    body.creators-page .subpage-main > .section.section-paper .creator-visual,
+    body.creators-page .subpage-main > .section.section-paper .creator-copy {
         margin-top: 0 !important;
         padding-top: 0 !important;
     }
 
-    .subpage-main > .section.section-paper .creator-copy > :first-child {
+    body.creators-page .subpage-main > .section.section-paper .creator-copy > :first-child {
         margin-top: 0 !important;
     }
-}
 
-/* MOBILE */
-@media (max-width: 760px) {
-
-    .subpage-main > .editorial-photo-section {
-        padding-bottom: 48px;
-    }
-
-    .subpage-main > .creator-value-hero {
-        padding-top: 42px;
-        padding-bottom: 40px;
-    }
-
-    .subpage-main > .section.section-paper {
-        margin-top: 0 !important;
-        padding-top: 40px !important;
-    }
-}
-
-/* Creators page — move only the Ecosystem image */
-@media (min-width: 761px) {
-    .subpage-main > .section.section-paper
+    /* Move only the Ecosystem image down by 9rem */
+    body.creators-page .subpage-main > .section.section-paper
     .creator-visual img.creator-mockup {
         transform: translateY(9rem);
     }
 }
 
-/* Creators page — reduce mobile gap before Platform section */
+
+/* MOBILE */
 @media (max-width: 760px) {
-    .subpage-main > .section.section-paper {
+
+    /* Editorial Photo section */
+    body.creators-page .subpage-main > .editorial-photo-section {
+        padding-bottom: 48px;
+    }
+
+    /* Creator Value Proposition */
+    body.creators-page .subpage-main > .creator-value-hero {
+        padding-top: 42px;
+        padding-bottom: 40px;
+    }
+
+    /* Ecosystem section */
+    body.creators-page .subpage-main > .section.section-paper {
+        margin-top: 0 !important;
+        padding-top: 40px !important;
         padding-bottom: 24px !important;
         margin-bottom: 0 !important;
     }
 
-    .subpage-main > .platform-section {
+    /* Reduce spacing before Platform section */
+    body.creators-page .subpage-main > .platform-section {
         padding-top: 24px !important;
         margin-top: 0 !important;
     }
-}
 
-/* Creators page — mobile spacing between button and Ecosystem image */
-@media (max-width: 760px) {
-    .subpage-main > .section.section-paper
+    /* Move only the Ecosystem image down */
+    body.creators-page .subpage-main > .section.section-paper
     .creator-visual img.creator-mockup {
         margin-top: 2rem;
     }
 }
+
+
+
+/* CALL TO ACTION — REDUCE TOP MARGINS */
+
+body.vision-page #connect .cta-copy
+ {
+    margin-top: 1rem !important;
+}
+
+
+/* CREATORS PAGE — REDUCE TOP MARGINS */
+
+/* First section: The Creators */
+body.creators-page .editorial-photo-copy,
+body.creators-page .editorial-photo {
+    margin-top: 1rem !important;
+}
+
+/* Third section: The Nettoon Ecosystem */
+body.creators-page .creator-copy,
+body.creators-page .creator-visual {
+    margin-top: 1rem !important;
+}
+
+
